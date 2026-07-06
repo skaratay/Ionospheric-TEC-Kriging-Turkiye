@@ -18,22 +18,24 @@ For 22 GNSS stations of the Turkish National Permanent GNSS Network (TNPGN-Activ
 
 ## Repository structure
 
+All files are kept at the repository root for simplicity:
+
 ```
-code/
-  TEC\_storm\_kriging\_analysis.m   Main analysis script (loads data, runs
-                                  detection + kriging, generates all figures)
-  ordinary\_krig.m                Standalone GPR/Ordinary Kriging function
-                                  used by both the main script and the
-                                  quick test below
-  quick\_test.m                   Self-contained example that runs
-                                  ordinary\_krig.m on small synthetic data
-                                  (no dataset download required)
-data/
-  TEC\_ALL.xlsx                   Storm-day TEC data (one sheet per station)
-  TEC\_quiet.xlsx                 Quiet-day reference TEC data
-figures\_TSP/                     Output folder for generated figures
-                                  (created automatically on first run)
+README.md
+LICENSE
+TEC\_storm\_kriging\_analysis.m   Main analysis script (loads data, runs
+                                detection + kriging, generates all figures)
+ordinary\_krig.m                Standalone GPR/Ordinary Kriging function
+                                used by both the main script and the
+                                quick test below
+quick\_test.m                   Self-contained example that runs
+                                ordinary\_krig.m on small synthetic data
+                                (no dataset download required)
+TEC\_ALL.xlsx                   Storm-day TEC data (one sheet per station)
+TEC\_quiet.xlsx                 Quiet-day reference TEC data
 ```
+
+Running the main script creates a `figures\_TSP/` output folder automatically on first run.
 
 ## Requirements
 
@@ -46,16 +48,15 @@ No non-MATLAB dependencies are required.
 
 ## How to run the full analysis
 
-1. Clone this repository.
-2. Make sure `TEC\_ALL.xlsx` and `TEC\_quiet.xlsx` are present in the `data/` folder (see **Data description** below).
-3. In MATLAB, `cd` into the `code/` folder (or add both `code/` and `data/` to the MATLAB path).
-4. Run:
+1. Clone this repository (all files land in a single folder — no subfolders to set up).
+2. In MATLAB, `cd` into that folder (or add it to the MATLAB path).
+3. Run:
 
 ```matlab
    TEC\_storm\_kriging\_analysis
    ```
 
-5. Figures are written to `figures\_TSP/` (as both displayed figure windows and `.fig` files), and derived variables are saved to `TEC\_TSP\_results.mat` in the working directory.
+4. Figures are written to `figures\_TSP/` (as both displayed figure windows and `.fig` files), and derived variables are saved to `TEC\_TSP\_results.mat` in the working directory.
 
 Runtime is a few minutes on a standard laptop, dominated by the Gaussian Process fits over the full grid for each of the 14 storms.
 
@@ -64,7 +65,6 @@ Runtime is a few minutes on a standard laptop, dominated by the Gaussian Process
 To verify your MATLAB environment can run the core interpolation method without downloading or preparing the full dataset:
 
 ```matlab
-cd code
 quick\_test
 ```
 
@@ -92,11 +92,11 @@ If you use this code, please cite the manuscript above. The full citation and DO
 
 ## License
 
-MIT License — see `LICENSE`.
+MIT License — see `LICENSE.txt`.
 
 ## Contact
 
-Assoc. Prof. Dr. Seçil Karatay
+Prof. Dr. Seçil Karatay
 Department of Electrical-Electronics Engineering, Kastamonu Üniversitesi, Türkiye
 IONOLAB Research Group
 
